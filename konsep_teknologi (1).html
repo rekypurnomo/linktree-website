@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Konsep Teknologi — Semester 4 | Poltek Nuklir</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Crimson+Pro:ital,wght@0,300;0,400;1,300&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #050a0f;
+  --bg2: #090f16;
+  --bg3: #0d1520;
+  --card: #0f1c2a;
+  --card2: #122030;
+  --border: #1a3048;
+  --accent: #00d4ff;
+  --accent2: #0097b8;
+  --accent3: #00ff9d;
+  --warn: #ffb700;
+  --danger: #ff4e6a;
+  --text: #c8dde8;
+  --text2: #7fa8c0;
+  --text3: #4a7a96;
+  --white: #eaf5fb;
+  --glow: 0 0 30px rgba(0,212,255,0.15);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Crimson Pro',Georgia,serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.7;
+  overflow-x:hidden;
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--accent2);border-radius:2px}
+
+/* NOISE TEXTURE */
+body::before{
+  content:'';
+  position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:0;opacity:.4;
+}
+
+/* HERO */
+.hero{
+  position:relative;
+  min-height:100vh;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;
+  padding:4rem 2rem;
+  overflow:hidden;
+}
+.hero-grid{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(0,212,255,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,212,255,0.04) 1px, transparent 1px);
+  background-size:60px 60px;
+  animation:gridMove 20s linear infinite;
+}
+@keyframes gridMove{from{transform:translateY(0)}to{transform:translateY(60px)}}
+.hero-glow{
+  position:absolute;
+  width:600px;height:600px;
+  background:radial-gradient(circle, rgba(0,212,255,0.08) 0%, transparent 70%);
+  top:50%;left:50%;transform:translate(-50%,-50%);
+  animation:pulse 4s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{opacity:.6;transform:translate(-50%,-50%) scale(1)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.1)}}
+.badge{
+  display:inline-flex;align-items:center;gap:.5rem;
+  font-family:'JetBrains Mono',monospace;
+  font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--accent);background:rgba(0,212,255,0.08);
+  border:1px solid rgba(0,212,255,0.2);
+  padding:.4rem 1rem;border-radius:50px;
+  margin-bottom:2rem;
+  animation:fadeUp .8s ease both;
+}
+.badge::before{content:'●';font-size:.5rem;animation:blink 1s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+h1.hero-title{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(2.5rem,6vw,5rem);
+  font-weight:800;
+  color:var(--white);
+  line-height:1.1;
+  animation:fadeUp .8s .2s ease both;
+  margin-bottom:1rem;
+}
+h1.hero-title span{color:var(--accent)}
+.hero-sub{
+  font-size:1.15rem;color:var(--text2);
+  max-width:600px;margin:0 auto 3rem;
+  animation:fadeUp .8s .4s ease both;
+  font-style:italic;
+}
+.hero-author{
+  font-family:'JetBrains Mono',monospace;
+  font-size:.75rem;color:var(--text3);
+  letter-spacing:.1em;
+  animation:fadeUp .8s .5s ease both;
+  margin-bottom:3rem;
+}
+.hero-pertemuan{
+  display:flex;gap:1.5rem;flex-wrap:wrap;justify-content:center;
+  animation:fadeUp .8s .6s ease both;
+}
+.pcard{
+  display:flex;flex-direction:column;align-items:center;gap:.4rem;
+  background:rgba(255,255,255,0.03);
+  border:1px solid var(--border);
+  border-radius:12px;padding:1.2rem 1.8rem;
+  cursor:pointer;transition:all .3s;
+  text-decoration:none;
+}
+.pcard:hover{
+  background:rgba(0,212,255,0.07);
+  border-color:var(--accent);
+  transform:translateY(-4px);
+  box-shadow:0 8px 30px rgba(0,212,255,0.15);
+}
+.pcard-num{font-family:'JetBrains Mono',monospace;font-size:.65rem;color:var(--accent);letter-spacing:.1em}
+.pcard-title{font-family:'Syne',sans-serif;font-size:.9rem;font-weight:700;color:var(--white);text-align:center}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+
+/* NAV */
+nav{
+  position:sticky;top:0;z-index:100;
+  background:rgba(5,10,15,0.92);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  padding:.8rem 2rem;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.nav-logo{
+  font-family:'Syne',sans-serif;font-weight:800;
+  font-size:.9rem;color:var(--accent);letter-spacing:.05em;
+}
+.nav-links{display:flex;gap:2rem}
+.nav-links a{
+  font-family:'JetBrains Mono',monospace;
+  font-size:.7rem;color:var(--text3);
+  text-decoration:none;letter-spacing:.08em;
+  text-transform:uppercase;transition:color .2s;
+}
+.nav-links a:hover{color:var(--accent)}
+
+/* SECTION */
+section{padding:5rem 2rem;max-width:1200px;margin:0 auto;position:relative}
+.section-label{
+  font-family:'JetBrains Mono',monospace;
+  font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:.8rem;display:block;
+}
+h2.section-title{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(1.8rem,4vw,2.8rem);
+  font-weight:800;color:var(--white);
+  margin-bottom:1rem;line-height:1.2;
+}
+.section-desc{
+  font-size:1.1rem;color:var(--text2);
+  max-width:700px;margin-bottom:3rem;
+  font-style:italic;
+}
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent);margin:5rem 0}
+
+/* TIMELINE */
+.timeline{position:relative;padding-left:2.5rem}
+.timeline::before{
+  content:'';position:absolute;left:.8rem;top:0;bottom:0;
+  width:2px;background:linear-gradient(180deg,var(--accent),var(--accent2),transparent);
+}
+.tl-item{
+  position:relative;margin-bottom:3rem;
+  opacity:0;transform:translateX(-20px);
+  animation:slideIn .6s ease forwards;
+}
+.tl-item:nth-child(1){animation-delay:.1s}
+.tl-item:nth-child(2){animation-delay:.2s}
+.tl-item:nth-child(3){animation-delay:.3s}
+.tl-item:nth-child(4){animation-delay:.4s}
+.tl-item:nth-child(5){animation-delay:.5s}
+.tl-item:nth-child(6){animation-delay:.6s}
+@keyframes slideIn{to{opacity:1;transform:translateX(0)}}
+.tl-dot{
+  position:absolute;left:-2.5rem;top:.3rem;
+  width:1.5rem;height:1.5rem;border-radius:50%;
+  background:var(--bg);border:2px solid var(--accent);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'JetBrains Mono',monospace;font-size:.55rem;color:var(--accent);font-weight:600;
+}
+.tl-year{
+  font-family:'JetBrains Mono',monospace;font-size:.7rem;
+  color:var(--accent);letter-spacing:.1em;margin-bottom:.2rem;
+}
+.tl-title{
+  font-family:'Syne',sans-serif;font-weight:700;
+  font-size:1.1rem;color:var(--white);margin-bottom:.4rem;
+}
+.tl-text{font-size:1rem;color:var(--text2)}
+
+/* CARDS GRID */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.5rem;margin-top:2rem}
+.card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:16px;padding:1.8rem;
+  transition:all .3s;
+  position:relative;overflow:hidden;
+}
+.card::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(0,212,255,0.03),transparent);
+  opacity:0;transition:opacity .3s;
+}
+.card:hover{border-color:var(--accent2);transform:translateY(-4px);box-shadow:var(--glow)}
+.card:hover::before{opacity:1}
+.card-icon{font-size:2rem;margin-bottom:1rem}
+.card-title{
+  font-family:'Syne',sans-serif;font-weight:700;
+  color:var(--white);font-size:1rem;margin-bottom:.6rem;
+}
+.card-text{font-size:.95rem;color:var(--text2);line-height:1.6}
+
+/* TKT LEVELS */
+.tkt-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:2rem 0}
+@media(max-width:768px){.tkt-grid{grid-template-columns:1fr}}
+.tkt-card{
+  border-radius:12px;padding:1.5rem;
+  position:relative;overflow:hidden;cursor:pointer;
+  transition:all .3s;
+  border:1px solid transparent;
+}
+.tkt-card.basic{background:linear-gradient(135deg,#0a1f2e,#0d2840);border-color:#1a4060}
+.tkt-card.applied{background:linear-gradient(135deg,#0e1f12,#122818);border-color:#1f4a28}
+.tkt-card.dev{background:linear-gradient(135deg,#1f1a0a,#28230d);border-color:#4a3f1a}
+.tkt-card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.tkt-badge{
+  font-family:'JetBrains Mono',monospace;font-size:.65rem;
+  letter-spacing:.1em;text-transform:uppercase;
+  padding:.25rem .6rem;border-radius:4px;
+  display:inline-block;margin-bottom:1rem;font-weight:600;
+}
+.basic .tkt-badge{background:rgba(0,150,212,0.2);color:#00d4ff}
+.applied .tkt-badge{background:rgba(0,200,80,0.2);color:#00ff9d}
+.dev .tkt-badge{background:rgba(255,183,0,0.2);color:#ffb700}
+.tkt-num{
+  font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;
+  color:var(--white);line-height:1;margin-bottom:.4rem;
+}
+.tkt-title-sm{font-family:'Syne',sans-serif;font-weight:700;color:var(--white);font-size:.9rem;margin-bottom:.8rem}
+.tkt-desc{font-size:.85rem;color:var(--text2);line-height:1.5}
+.tkt-indicators{margin-top:1rem}
+.tkt-indicator{
+  font-size:.78rem;color:var(--text3);padding:.2rem 0;
+  border-top:1px solid rgba(255,255,255,0.05);
+  display:flex;align-items:flex-start;gap:.4rem;
+}
+.tkt-indicator::before{content:'›';color:var(--accent);flex-shrink:0;font-weight:700}
+
+/* TUJUAN LIST */
+.tujuan-list{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1rem;
+  margin-top:1.5rem;
+}
+.tujuan-item{
+  display:flex;align-items:flex-start;gap:.8rem;
+  background:var(--card);border:1px solid var(--border);
+  border-radius:10px;padding:1rem 1.2rem;
+}
+.tujuan-num{
+  font-family:'JetBrains Mono',monospace;font-size:.7rem;
+  color:var(--accent);font-weight:600;flex-shrink:0;margin-top:.15rem;
+}
+.tujuan-text{font-size:.9rem;color:var(--text2);line-height:1.5}
+
+/* TECH TRENDS */
+.trend-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem;margin-top:2rem}
+.trend-item{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:12px;padding:1.2rem;
+  display:flex;flex-direction:column;gap:.5rem;
+  transition:all .3s;position:relative;overflow:hidden;
+}
+.trend-item:hover{border-color:var(--accent2);transform:translateY(-3px)}
+.trend-emoji{font-size:1.5rem}
+.trend-name{font-family:'Syne',sans-serif;font-weight:700;color:var(--white);font-size:.85rem}
+.trend-label{font-family:'JetBrains Mono',monospace;font-size:.65rem;color:var(--text3);letter-spacing:.08em}
+.trend-bar{height:3px;border-radius:2px;margin-top:.3rem}
+.trend-item:nth-child(1) .trend-bar{background:var(--accent);width:95%}
+.trend-item:nth-child(2) .trend-bar{background:var(--accent);width:88%}
+.trend-item:nth-child(3) .trend-bar{background:var(--accent2);width:75%}
+.trend-item:nth-child(4) .trend-bar{background:var(--accent2);width:70%}
+.trend-item:nth-child(5) .trend-bar{background:var(--accent3);width:85%}
+.trend-item:nth-child(6) .trend-bar{background:var(--accent3);width:80%}
+.trend-item:nth-child(7) .trend-bar{background:var(--warn);width:65%}
+.trend-item:nth-child(8) .trend-bar{background:var(--warn);width:55%}
+.trend-item:nth-child(9) .trend-bar{background:var(--warn);width:60%}
+.trend-item:nth-child(10) .trend-bar{background:var(--warn);width:62%}
+.trend-item:nth-child(11) .trend-bar{background:var(--danger);width:72%}
+.trend-item:nth-child(12) .trend-bar{background:var(--danger);width:58%}
+.trend-item:nth-child(13) .trend-bar{background:var(--danger);width:90%}
+
+/* INDUSTRI TABLE */
+.industri-table{width:100%;border-collapse:collapse;margin-top:2rem;font-size:.9rem}
+.industri-table th{
+  font-family:'JetBrains Mono',monospace;font-size:.65rem;
+  letter-spacing:.1em;text-transform:uppercase;
+  color:var(--accent);background:var(--card);
+  padding:.8rem 1rem;text-align:left;border-bottom:1px solid var(--border);
+}
+.industri-table td{
+  padding:.8rem 1rem;border-bottom:1px solid rgba(255,255,255,0.03);
+  vertical-align:top;color:var(--text2);
+}
+.industri-table tr:hover td{background:rgba(0,212,255,0.02)}
+.industri-table .ver-num{
+  font-family:'JetBrains Mono',monospace;font-weight:600;color:var(--white);
+}
+.industri-table .ver-period{font-family:'JetBrains Mono',monospace;font-size:.75rem;color:var(--accent)}
+
+/* HIGHLIGHT BOX */
+.highlight-box{
+  background:linear-gradient(135deg,rgba(0,212,255,0.05),rgba(0,150,212,0.03));
+  border:1px solid rgba(0,212,255,0.15);
+  border-radius:16px;padding:2rem;margin:2rem 0;
+  position:relative;overflow:hidden;
+}
+.highlight-box::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--accent),transparent);
+}
+.highlight-title{
+  font-family:'Syne',sans-serif;font-weight:700;
+  color:var(--white);font-size:1.1rem;margin-bottom:.8rem;
+  display:flex;align-items:center;gap:.6rem;
+}
+.highlight-title::before{content:'◆';color:var(--accent);font-size:.7rem}
+.highlight-text{font-size:1rem;color:var(--text2);line-height:1.7}
+
+/* TAHAP HILIRISASI */
+.tahap-flow{
+  display:flex;align-items:stretch;gap:0;
+  margin:2rem 0;overflow-x:auto;padding-bottom:1rem;
+}
+.tahap-step{
+  flex:1;min-width:150px;
+  background:var(--card);border:1px solid var(--border);
+  padding:1.2rem;text-align:center;position:relative;
+  transition:all .3s;
+}
+.tahap-step:first-child{border-radius:12px 0 0 12px}
+.tahap-step:last-child{border-radius:0 12px 12px 0}
+.tahap-step:not(:last-child)::after{
+  content:'→';
+  position:absolute;right:-14px;top:50%;transform:translateY(-50%);
+  color:var(--accent);font-size:1.2rem;z-index:1;
+  background:var(--bg);padding:0 2px;
+}
+.tahap-step:hover{background:rgba(0,212,255,0.06);border-color:var(--accent2)}
+.tahap-icon{font-size:1.5rem;margin-bottom:.5rem}
+.tahap-text{font-size:.8rem;color:var(--text2);line-height:1.4}
+.tahap-num{
+  font-family:'JetBrains Mono',monospace;font-size:.6rem;
+  color:var(--accent);margin-bottom:.3rem;
+}
+
+/* ENERGY SECTION */
+.energy-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:2rem}
+@media(max-width:768px){.energy-grid{grid-template-columns:1fr}}
+.energy-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:16px;padding:1.8rem;
+}
+.energy-card-title{
+  font-family:'Syne',sans-serif;font-weight:700;
+  color:var(--white);font-size:1.1rem;margin-bottom:1rem;
+  display:flex;align-items:center;gap:.6rem;
+}
+.energy-stat{
+  display:flex;justify-content:space-between;
+  padding:.5rem 0;border-bottom:1px solid var(--border);
+}
+.energy-stat:last-child{border:none}
+.energy-stat-label{font-size:.85rem;color:var(--text3)}
+.energy-stat-value{
+  font-family:'JetBrains Mono',monospace;font-size:.85rem;
+  color:var(--accent);font-weight:600;
+}
+
+/* SMR GENERATION */
+.gen-list{display:flex;flex-direction:column;gap:.8rem;margin-top:1.5rem}
+.gen-item{
+  display:flex;align-items:flex-start;gap:1rem;
+  background:var(--card2);border:1px solid var(--border);
+  border-radius:10px;padding:1rem 1.2rem;
+  transition:all .3s;
+}
+.gen-item:hover{border-color:var(--accent2)}
+.gen-badge{
+  font-family:'JetBrains Mono',monospace;font-size:.65rem;font-weight:600;
+  background:rgba(0,212,255,0.1);color:var(--accent);
+  border:1px solid rgba(0,212,255,0.2);
+  padding:.2rem .6rem;border-radius:4px;flex-shrink:0;
+  white-space:nowrap;
+}
+.gen-info{}
+.gen-title{font-family:'Syne',sans-serif;font-weight:700;color:var(--white);font-size:.9rem;margin-bottom:.2rem}
+.gen-text{font-size:.85rem;color:var(--text2);line-height:1.5}
+
+/* STEPS PENILAIAN */
+.steps{counter-reset:step;display:flex;flex-direction:column;gap:1rem;margin-top:1.5rem}
+.step{
+  counter-increment:step;
+  display:flex;align-items:flex-start;gap:1rem;
+  background:var(--card);border:1px solid var(--border);
+  border-radius:10px;padding:1.2rem;
+  transition:all .3s;
+}
+.step:hover{border-color:var(--accent2)}
+.step::before{
+  content:counter(step,'0');
+  font-family:'JetBrains Mono',monospace;font-size:1.5rem;font-weight:600;
+  color:var(--accent);opacity:.3;flex-shrink:0;width:2rem;line-height:1;
+}
+.step-text{font-size:.95rem;color:var(--text2);line-height:1.6}
+
+/* FOOTER */
+footer{
+  background:var(--bg2);border-top:1px solid var(--border);
+  padding:2rem;text-align:center;
+}
+.footer-text{font-size:.8rem;color:var(--text3)}
+.footer-accent{color:var(--accent)}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  nav{flex-direction:column;gap:.8rem}
+  .tahap-flow{flex-direction:column}
+  .tahap-step:not(:last-child)::after{display:none}
+  .tahap-step{border-radius:8px !important}
+  .tkt-grid{grid-template-columns:1fr}
+}
+
+/* SCROLL REVEAL */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* STI section */
+.sti-stages{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.5rem}
+@media(max-width:600px){.sti-stages{grid-template-columns:1fr}}
+.sti-stage{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:12px;padding:1.4rem;text-align:center;
+  position:relative;transition:all .3s;
+}
+.sti-stage:hover{border-color:var(--accent);transform:translateY(-3px)}
+.sti-stage-num{
+  width:2.5rem;height:2.5rem;border-radius:50%;
+  background:rgba(0,212,255,0.1);border:1px solid rgba(0,212,255,0.3);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'JetBrains Mono',monospace;font-size:.8rem;font-weight:600;color:var(--accent);
+  margin:0 auto .8rem;
+}
+.sti-stage-title{font-family:'Syne',sans-serif;font-weight:700;color:var(--white);font-size:.95rem;margin-bottom:.4rem}
+.sti-stage-text{font-size:.85rem;color:var(--text2)}
+
+/* top color bar */
+.section-bar{
+  height:3px;border-radius:2px;margin-bottom:3rem;
+}
+.bar-ix{background:linear-gradient(90deg,var(--accent),transparent)}
+.bar-x{background:linear-gradient(90deg,var(--accent3),transparent)}
+.bar-xi{background:linear-gradient(90deg,var(--warn),transparent)}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div style="position:relative;z-index:1">
+    <div class="badge">Poltek Nuklir · Semester 4</div>
+    <h1 class="hero-title">Konsep<br><span>Teknologi</span></h1>
+    <p class="hero-sub">Tiga Pertemuan Lengkap — Perkembangan, Kesiapterapan, dan Tren Teknologi Masa Depan</p>
+    <div class="hero-author">Reky D. N. Purnomo</div>
+    <div class="hero-pertemuan">
+      <a href="#pertemuan-ix" class="pcard">
+        <span class="pcard-num">PERTEMUAN IX</span>
+        <span class="pcard-title">Perkembangan &<br>Hilirisasi Teknologi</span>
+      </a>
+      <a href="#pertemuan-x" class="pcard">
+        <span class="pcard-num">PERTEMUAN X</span>
+        <span class="pcard-title">Penilaian Kesiapterapan<br>Teknologi (TKT)</span>
+      </a>
+      <a href="#pertemuan-xi" class="pcard">
+        <span class="pcard-num">PERTEMUAN XI</span>
+        <span class="pcard-title">Trend Teknologi<br>Global 2025</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">KONSEP TEKNOLOGI</div>
+  <div class="nav-links">
+    <a href="#pertemuan-ix">Pertemuan IX</a>
+    <a href="#pertemuan-x">Pertemuan X</a>
+    <a href="#pertemuan-xi">Pertemuan XI</a>
+  </div>
+</nav>
+
+<!-- ===== PERTEMUAN IX ===== -->
+<section id="pertemuan-ix">
+  <div class="section-bar bar-ix"></div>
+  <span class="section-label">Pertemuan IX</span>
+  <h2 class="section-title">Perkembangan Teknologi &<br>Hilirisasi Teknologi</h2>
+  <p class="section-desc">Sejarah perjalanan teknologi umat manusia — dari batu api hingga kecerdasan buatan — dan proses hilirisasi dari laboratorium menuju pasar.</p>
+
+  <!-- Era Perkembangan -->
+  <div class="highlight-box reveal">
+    <div class="highlight-title">Teknologi Sepanjang Sejarah Manusia</div>
+    <div class="highlight-text">Teknologi adalah cara, metode, proses, atau produk yang dihasilkan dari penerapan berbagai disiplin ilmu pengetahuan — menghasilkan nilai bagi pemenuhan kebutuhan dan peningkatan mutu kehidupan manusia. Perjalanannya dimulai sejak 3,2 juta tahun lalu ketika manusia pertama kali memanfaatkan batu sebagai alat.</div>
+  </div>
+
+  <h3 style="font-family:'Syne',sans-serif;font-weight:700;color:var(--white);margin-bottom:1.5rem;font-size:1.3rem">📅 Landmark Perkembangan Teknologi</h3>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-dot">BCE</div>
+      <div class="tl-year">3000 BCE</div>
+      <div class="tl-title">Invention of the Wheel</div>
+      <div class="tl-text">Roda adalah salah satu penemuan paling awal — terobosan besar yang membantu manusia mengangkut beban berat dan menempuh jarak jauh.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot">⊕</div>
+      <div class="tl-year">1450 M</div>
+      <div class="tl-title">Mesin Cetak — Johannes Gutenberg</div>
+      <div class="tl-text">Merevolusi cara penyebaran pengetahuan. Buku dapat diproduksi massal, memicu lonjakan besar tingkat melek huruf di seluruh dunia.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot">⊕</div>
+      <div class="tl-year">1829</div>
+      <div class="tl-title">Motor Listrik Pertama — William Sturgeon</div>
+      <div class="tl-text">Langkah besar menuju pemanfaatan listrik sebagai sumber tenaga untuk berbagai mesin dan peralatan.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot">⊕</div>
+      <div class="tl-year">1876</div>
+      <div class="tl-title">Telepon — Alexander Graham Bell</div>
+      <div class="tl-text">Merevolusi komunikasi dan membuka jalan bagi perkembangan teknologi komunikasi lainnya hingga kini.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot">⊕</div>
+      <div class="tl-year">1947</div>
+      <div class="tl-title">Transistor — Bardeen, Brattain & Shockley</div>
+      <div class="tl-text">Membuka jalan bagi perkembangan elektronik modern dan komputer yang mengubah peradaban dunia.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot">⊕</div>
+      <div class="tl-year">1971</div>
+      <div class="tl-title">Mikroprosesor Pertama — Intel 4004</div>
+      <div class="tl-text">Ditemukan oleh Ted Hoff, Federico Faggin, dan Stanley Mazor. Fondasi komputer pribadi dan semua perangkat elektronik modern.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot">⊕</div>
+      <div class="tl-year">1991</div>
+      <div class="tl-title">World Wide Web — Tim Berners-Lee</div>
+      <div class="tl-text">Merevolusi cara manusia mengakses dan berbagi informasi, menelurkan media sosial, e-commerce, dan platform online.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot">⊕</div>
+      <div class="tl-year">2007</div>
+      <div class="tl-title">iPhone Pertama — Apple</div>
+      <div class="tl-text">Merevolusi industri ponsel dan membuka era smartphone serta ekosistem aplikasi mobile global.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot">AI</div>
+      <div class="tl-year">2021+</div>
+      <div class="tl-title">Era Kecerdasan Buatan</div>
+      <div class="tl-text">AI semakin terintegrasi ke berbagai teknologi: mobil otonom, asisten suara, dan alat diagnosis medis. Perkembangan AI diproyeksikan terus membentuk masa depan.</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Revolusi Industri -->
+  <h3 class="reveal" style="font-family:'Syne',sans-serif;font-weight:700;color:var(--white);margin-bottom:1.5rem;font-size:1.3rem">⚙️ Revolusi Industri 1.0 → 5.0</h3>
+  <table class="industri-table reveal">
+    <thead>
+      <tr>
+        <th>Versi</th>
+        <th>Periode</th>
+        <th>Teknologi Kunci</th>
+        <th>Dampak Utama</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="ver-num">1.0</span></td>
+        <td><span class="ver-period">1760–1840</span></td>
+        <td>Mesin uap, alat tenun mekanis, rel kereta</td>
+        <td>Beralih dari pertanian ke industri; urbanisasi besar-besaran</td>
+      </tr>
+      <tr>
+        <td><span class="ver-num">2.0</span></td>
+        <td><span class="ver-period">1870–1914</span></td>
+        <td>Listrik, lini perakitan, mesin pembakaran, telekomunikasi</td>
+        <td>Produksi massal, globalisasi, tumbuhnya kelas menengah</td>
+      </tr>
+      <tr>
+        <td><span class="ver-num">3.0</span></td>
+        <td><span class="ver-period">1960–2000an</span></td>
+        <td>Komputer, robotik, otomasi, internet, energi terbarukan</td>
+        <td>Digitalisasi produksi, rantai pasokan global, kesadaran lingkungan</td>
+      </tr>
+      <tr>
+        <td><span class="ver-num">4.0</span></td>
+        <td><span class="ver-period">2010–Sekarang</span></td>
+        <td>IoT, AI, cloud computing, 3D printing, 5G</td>
+        <td>Pabrik cerdas, kustomisasi massal, tantangan keamanan siber</td>
+      </tr>
+      <tr>
+        <td><span class="ver-num">5.0</span></td>
+        <td><span class="ver-period">2020–Mendatang</span></td>
+        <td>Kolaborasi manusia-mesin, AI lanjutan, quantum computing</td>
+        <td>Ekonomi regeneratif, teknologi etis, produksi berkelanjutan</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="divider"></div>
+
+  <!-- Hilirisasi -->
+  <h3 class="reveal" style="font-family:'Syne',sans-serif;font-weight:700;color:var(--white);margin-bottom:1rem;font-size:1.3rem">🔄 Hilirisasi Teknologi: Dari Lab ke Pasar</h3>
+  <p class="reveal" style="color:var(--text2);margin-bottom:1.5rem;font-style:italic">Pengembangan teknologi harus melewati berbagai tahapan sebelum dapat digunakan atau dikomersialisasikan.</p>
+  <div class="tahap-flow reveal">
+    <div class="tahap-step">
+      <div class="tahap-num">01</div>
+      <div class="tahap-icon">🧠</div>
+      <div class="tahap-text">Ide / Konsep</div>
+    </div>
+    <div class="tahap-step">
+      <div class="tahap-num">02</div>
+      <div class="tahap-icon">📚</div>
+      <div class="tahap-text">Studi Literatur</div>
+    </div>
+    <div class="tahap-step">
+      <div class="tahap-num">03</div>
+      <div class="tahap-icon">🔬</div>
+      <div class="tahap-text">Penelitian Dasar</div>
+    </div>
+    <div class="tahap-step">
+      <div class="tahap-num">04</div>
+      <div class="tahap-icon">🤖</div>
+      <div class="tahap-text">Terapan / Prototipe</div>
+    </div>
+    <div class="tahap-step">
+      <div class="tahap-num">05</div>
+      <div class="tahap-icon">🤝</div>
+      <div class="tahap-text">Uji Coba & Negosiasi</div>
+    </div>
+    <div class="tahap-step">
+      <div class="tahap-num">06</div>
+      <div class="tahap-icon">🏅</div>
+      <div class="tahap-text">Sertifikasi & Komersialisasi</div>
+    </div>
+  </div>
+
+  <div class="highlight-box reveal" style="margin-top:2rem">
+    <div class="highlight-title">Fase dalam Hilirisasi Riset (TRL Framework)</div>
+    <div class="highlight-text">
+      Proses hilirisasi dari riset ke pasar terbagi dalam tiga fase besar:<br><br>
+      <strong style="color:var(--accent)">Knowledge Development (TRL 1–3)</strong> — Dilakukan oleh universitas, pusat riset, dan lembaga penelitian. Mencakup riset teknologi dasar dan uji kelayakan.<br><br>
+      <strong style="color:var(--accent3)">Technology Development (TRL 4–6)</strong> — Fase demonstrasi teknologi dan pengembangan prototipe. Melibatkan institusi publik maupun swasta.<br><br>
+      <strong style="color:var(--warn)">Business Development (TRL 7–9)</strong> — Dilakukan oleh perusahaan dan industri. Mencakup pilot plan, scale-up, hingga peluncuran bisnis ke pasar.
+    </div>
+  </div>
+</section>
+
+<!-- ===== PERTEMUAN X ===== -->
+<section id="pertemuan-x" style="background:linear-gradient(180deg,transparent,rgba(0,255,157,0.02),transparent)">
+  <div class="section-bar bar-x"></div>
+  <span class="section-label">Pertemuan X</span>
+  <h2 class="section-title">Penilaian Kesiapterapan<br>Teknologi (TKT)</h2>
+  <p class="section-desc">Technology Readiness Level (TRL) — sistem pengukuran kematangan teknologi yang digunakan secara global, diadaptasi dalam regulasi Indonesia melalui Permenristekdikti No. 42/2016.</p>
+
+  <!-- Definisi -->
+  <div class="cards reveal">
+    <div class="card">
+      <div class="card-icon">🔬</div>
+      <div class="card-title">Penelitian (Riset)</div>
+      <div class="card-text">Kegiatan menurut kaidah dan metode ilmiah secara sistematis untuk memperoleh informasi, data, dan keterangan — guna membuktikan atau membantah asumsi/hipotesis di bidang iptek.</div>
+    </div>
+    <div class="card">
+      <div class="card-icon">⚙️</div>
+      <div class="card-title">Pengembangan</div>
+      <div class="card-text">Kegiatan iptek yang bertujuan memanfaatkan kaidah dan teori ilmu yang telah terbukti untuk meningkatkan fungsi, manfaat, dan aplikasi — atau menghasilkan teknologi baru.</div>
+    </div>
+    <div class="card">
+      <div class="card-icon">💡</div>
+      <div class="card-title">Teknologi</div>
+      <div class="card-text">Cara, metode, proses, atau produk yang dihasilkan dari penerapan berbagai disiplin ilmu — menghasilkan nilai bagi pemenuhan kebutuhan dan peningkatan mutu kehidupan manusia.</div>
+    </div>
+    <div class="card">
+      <div class="card-icon">📊</div>
+      <div class="card-title">TKT / TRL</div>
+      <div class="card-text">Tingkat kondisi kematangan/kesiapterapan suatu hasil Penelitian dan Pengembangan teknologi tertentu yang diukur secara sistematis agar dapat diadopsi oleh pemerintah, industri, maupun masyarakat. (Permenristekdikti 42/2016)</div>
+    </div>
+  </div>
+
+  <!-- Tujuan -->
+  <div class="reveal" style="margin-top:3rem">
+    <h3 style="font-family:'Syne',sans-serif;font-weight:700;color:var(--white);margin-bottom:1rem;font-size:1.3rem">🎯 Tujuan Pengukuran TKT</h3>
+    <div class="tujuan-list">
+      <div class="tujuan-item">
+        <span class="tujuan-num">01</span>
+        <span class="tujuan-text">Mengetahui status kesiapterapan teknologi</span>
+      </div>
+      <div class="tujuan-item">
+        <span class="tujuan-num">02</span>
+        <span class="tujuan-text">Membantu pemetaan kesiapterapan teknologi</span>
+      </div>
+      <div class="tujuan-item">
+        <span class="tujuan-num">03</span>
+        <span class="tujuan-text">Mengevaluasi pelaksanaan program R&D</span>
+      </div>
+      <div class="tujuan-item">
+        <span class="tujuan-num">04</span>
+        <span class="tujuan-text">Mengurangi risiko kegagalan dalam pemanfaatan teknologi</span>
+      </div>
+      <div class="tujuan-item">
+        <span class="tujuan-num">05</span>
+        <span class="tujuan-text">Meningkatkan pemanfaatan hasil Penelitian dan Pengembangan</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 9 Level TKT -->
+  <div class="reveal" style="margin-top:3rem">
+    <h3 style="font-family:'Syne',sans-serif;font-weight:700;color:var(--white);margin-bottom:.5rem;font-size:1.3rem">📈 9 Tingkatan TKT</h3>
+    <p style="color:var(--text2);margin-bottom:1.5rem;font-style:italic;font-size:.95rem">Setiap teknologi dinilai berdasarkan indikator per level. Nilai rata-rata ≥ 80% diperlukan untuk melanjutkan ke level berikutnya.</p>
+    <div class="tkt-grid">
+      <!-- RISET DASAR -->
+      <div class="tkt-card basic">
+        <span class="tkt-badge">Riset Dasar</span>
+        <div class="tkt-num">TKT 1</div>
+        <div class="tkt-title-sm">Prinsip Dasar Diteliti & Dilaporkan</div>
+        <div class="tkt-desc">Tahap paling awal — identifikasi prinsip ilmiah fundamental yang mendasari teknologi yang akan dikembangkan.</div>
+        <div class="tkt-indicators">
+          <div class="tkt-indicator">Asumsi & hukum dasar (fisika/kimia) ditentukan</div>
+          <div class="tkt-indicator">Studi literatur tentang prinsip dasar teknologi</div>
+          <div class="tkt-indicator">Formulasi hipotesis riset</div>
+        </div>
+      </div>
+      <div class="tkt-card basic">
+        <span class="tkt-badge">Riset Dasar</span>
+        <div class="tkt-num">TKT 2</div>
+        <div class="tkt-title-sm">Formulasi Konsep &/atau Aplikasi</div>
+        <div class="tkt-desc">Konsep teknologi mulai dirumuskan secara teoritis dan empiris. Elemen-elemen dasar mulai diidentifikasi.</div>
+        <div class="tkt-indicators">
+          <div class="tkt-indicator">Peralatan & sistem teridentifikasi</div>
+          <div class="tkt-indicator">Model dan simulasi untuk menguji prinsip dasar</div>
+          <div class="tkt-indicator">Komponen-komponen secara terpisah dapat bekerja</div>
+          <div class="tkt-indicator">Tahapan eksperimen diketahui</div>
+        </div>
+      </div>
+      <div class="tkt-card basic">
+        <span class="tkt-badge">Riset Dasar</span>
+        <div class="tkt-num">TKT 3</div>
+        <div class="tkt-title-sm">Pembuktian Konsep Secara Analitis & Eksperimental</div>
+        <div class="tkt-desc">Riset laboratorium untuk memprediksi kinerja elemen teknologi. Teknologi terbukti layak secara ilmiah.</div>
+        <div class="tkt-indicators">
+          <div class="tkt-indicator">Percobaan lab untuk menguji kelayakan</div>
+          <div class="tkt-indicator">Model matematik dan simulasi</div>
+          <div class="tkt-indicator">Riset lab menggunakan data dummy</div>
+          <div class="tkt-indicator">Layak secara ilmiah (studi analitik)</div>
+        </div>
+      </div>
+
+      <!-- RISET TERAPAN -->
+      <div class="tkt-card applied">
+        <span class="tkt-badge">Riset Terapan</span>
+        <div class="tkt-num">TKT 4</div>
+        <div class="tkt-title-sm">Validasi Komponen dalam Lingkungan Lab</div>
+        <div class="tkt-desc">Komponen diuji secara terpisah di laboratorium. Prototipe skala lab mulai dibuat.</div>
+        <div class="tkt-indicators">
+          <div class="tkt-indicator">Test lab komponen secara terpisah</div>
+          <div class="tkt-indicator">Prototipe teknologi skala lab dibuat</div>
+          <div class="tkt-indicator">Integrasi komponen dimulai</div>
+          <div class="tkt-indicator">Proses kunci manufaktur diidentifikasi</div>
+        </div>
+      </div>
+      <div class="tkt-card applied">
+        <span class="tkt-badge">Riset Terapan</span>
+        <div class="tkt-num">TKT 5</div>
+        <div class="tkt-title-sm">Validasi Komponen di Lingkungan Relevan</div>
+        <div class="tkt-desc">Prototipe telah dibuat. Kondisi laboratorium dimodifikasi menyerupai lingkungan sesungguhnya.</div>
+        <div class="tkt-indicators">
+          <div class="tkt-indicator">Riset pasar dan lab untuk fabrikasi</div>
+          <div class="tkt-indicator">Integrasi sistem selesai dengan akurasi tinggi</div>
+          <div class="tkt-indicator">Kondisi lab mirip lingkungan nyata</div>
+          <div class="tkt-indicator">Proses produksi di-review manufaktur</div>
+        </div>
+      </div>
+      <div class="tkt-card applied">
+        <span class="tkt-badge">Riset Terapan</span>
+        <div class="tkt-num">TKT 6</div>
+        <div class="tkt-title-sm">Demonstrasi Model di Lingkungan Relevan</div>
+        <div class="tkt-desc">Prototipe diuji dengan akurasi tinggi pada simulasi lingkungan operasional di luar lab. Hasil uji membuktikan kelayakan teknis.</div>
+        <div class="tkt-indicators">
+          <div class="tkt-indicator">Kondisi lingkungan operasi sesungguhnya diketahui</div>
+          <div class="tkt-indicator">Manufaktur menyetujui hasil pengujian lab</div>
+          <div class="tkt-indicator">Uji membuktikan engineering feasibility</div>
+        </div>
+      </div>
+
+      <!-- RISET PENGEMBANGAN -->
+      <div class="tkt-card dev">
+        <span class="tkt-badge">Riset Pengembangan</span>
+        <div class="tkt-num">TKT 7</div>
+        <div class="tkt-title-sm">Demonstrasi Prototipe Sistem di Lingkungan Sebenarnya</div>
+        <div class="tkt-desc">Prototipe lengkap telah didemonstrasikan. Hampir semua fungsi berjalan pada kondisi operasi nyata.</div>
+        <div class="tkt-indicators">
+          <div class="tkt-indicator">Proses fabrikasi mulai diujicobakan</div>
+          <div class="tkt-indicator">Prototipe sistem teruji di uji coba lapangan</div>
+          <div class="tkt-indicator">Siap untuk produksi awal (LRIP)</div>
+          <div class="tkt-indicator">Biaya divalidasi (design to cost)</div>
+        </div>
+      </div>
+      <div class="tkt-card dev">
+        <span class="tkt-badge">Riset Pengembangan</span>
+        <div class="tkt-num">TKT 8</div>
+        <div class="tkt-title-sm">Sistem Lengkap & Handal di Lingkungan Sebenarnya</div>
+        <div class="tkt-desc">Semua fungsi diuji dalam simulasi lingkungan operasi. Sistem memenuhi kualifikasi. Siap produksi skala penuh.</div>
+        <div class="tkt-indicators">
+          <div class="tkt-indicator">Mesin & peralatan diuji dalam lingkungan produksi</div>
+          <div class="tkt-indicator">Uji seluruh fungsi dalam simulasi operasi</div>
+          <div class="tkt-indicator">Sistem memenuhi kualifikasi test & evaluasi</div>
+          <div class="tkt-indicator">Siap produksi kapasitas penuh</div>
+        </div>
+      </div>
+      <div class="tkt-card dev">
+        <span class="tkt-badge">Riset Pengembangan</span>
+        <div class="tkt-num">TKT 9</div>
+        <div class="tkt-title-sm">Sistem Teruji/Terbukti Melalui Keberhasilan Operasi</div>
+        <div class="tkt-desc">Tahap tertinggi. Teknologi benar-benar telah terbukti melalui keberhasilan pengoperasian di kondisi nyata.</div>
+        <div class="tkt-indicators">
+          <div class="tkt-indicator">Konsep operasional diterapkan sepenuhnya</div>
+          <div class="tkt-indicator">Teknologi teruji pada kondisi sebenarnya</div>
+          <div class="tkt-indicator">Produktivitas stabil, dokumentasi lengkap</div>
+          <div class="tkt-indicator">Estimasi harga dibandingkan kompetitor</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Langkah Penilaian -->
+  <div class="reveal" style="margin-top:3rem">
+    <h3 style="font-family:'Syne',sans-serif;font-weight:700;color:var(--white);margin-bottom:1rem;font-size:1.3rem">📋 Langkah-Langkah Penilaian TKT</h3>
+    <div class="steps">
+      <div class="step"><div class="step-text">Pelajari dokumen teknologi yang ditetapkan secara menyeluruh dan komprehensif.</div></div>
+      <div class="step"><div class="step-text">Siapkan tabel/matriks penilaian yang memuat kolom: No. Indikator, Pengukuran (%), Alasan/Dasar Pertimbangan, Keterangan, dan Nilai TKT.</div></div>
+      <div class="step"><div class="step-text">Mulai analisis dari TKT 1. Untuk setiap indikator, berikan nilai pengukuran dalam % sesuai pertimbangan yang disepakati Tim, dan cantumkan alasannya.</div></div>
+      <div class="step"><div class="step-text">Jika nilai rata-rata semua indikator ≥ 80%, analisis dilanjutkan ke TKT berikutnya.</div></div>
+      <div class="step"><div class="step-text">Jika nilai rata-rata semua indikator &lt; 80%, analisis dihentikan pada level tersebut.</div></div>
+      <div class="step"><div class="step-text">TKT dari teknologi yang dimaksud adalah <strong style="color:var(--accent3)">TKT tertinggi yang dinyatakan tercapai</strong> (nilai rata-rata = atau > 80%).</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PERTEMUAN XI ===== -->
+<section id="pertemuan-xi">
+  <div class="section-bar bar-xi"></div>
+  <span class="section-label">Pertemuan XI</span>
+  <h2 class="section-title">Trend Teknologi<br>Global 2025</h2>
+  <p class="section-desc">Berdasarkan McKinsey & Company "Technology Trends Outlook 2025" — 13 teknologi yang mendominasi arah perkembangan global, dikategorikan berdasarkan skor inovasi, ketertarikan, investasi, dan tingkat adopsi.</p>
+
+  <!-- 13 Trend -->
+  <div class="trend-grid reveal">
+    <div class="trend-item">
+      <div class="trend-emoji">🤖</div>
+      <div class="trend-name">Agentic AI</div>
+      <div class="trend-label">Frontier Innovation</div>
+      <div class="trend-bar"></div>
+    </div>
+    <div class="trend-item">
+      <div class="trend-emoji">🧠</div>
+      <div class="trend-name">Artificial Intelligence</div>
+      <div class="trend-label">Tertinggi — Fully Scaled</div>
+      <div class="trend-bar"></div>
+    </div>
+    <div class="trend-item">
+      <div class="trend-emoji">💾</div>
+      <div class="trend-name">Application-Specific Semiconductors</div>
+      <div class="trend-label">Inovasi Tinggi</div>
+      <div class="trend-bar"></div>
+    </div>
+    <div class="trend-item">
+      <div class="trend-emoji">📡</div>
+      <div class="trend-name">Advanced Connectivity</div>
+      <div class="trend-label">Berkembang Pesat</div>
+      <div class="trend-bar"></div>
+    </div>
+    <div class="trend-item">
+      <div class="trend-emoji">☁️</div>
+      <div class="trend-name">Cloud & Edge Computing</div>
+      <div class="trend-label">Adopsi Luas</div>
+      <div class="trend-bar"></div>
+    </div>
+    <div class="trend-item">
+      <div class="trend-emoji">🥽</div>
+      <div class="trend-name">Immersive-Reality Technologies</div>
+      <div class="trend-label">Berkembang</div>
+      <div class="trend-bar"></div>
+    </div>
+    <div class="trend-item">
+      <div class="trend-emoji">🔐</div>
+      <div class="trend-name">Digital Trust & Cybersecurity</div>
+      <div class="trend-label">Investasi Signifikan</div>
+      <div class="trend-bar"></div>
+    </div>
+    <div class="trend-item">
+      <div class="trend-emoji">⚛️</div>
+      <div class="trend-name">Quantum Technologies</div>
+      <div class="trend-label">Frontier Innovation</div>
+      <div class="trend-bar"></div>
+    </div>
+    <div class="trend-item">
+      <div class="trend-emoji">🦾</div>
+      <div class="trend-name">Robotics</div>
+      <div class="trend-label">Pertanian, Kesehatan, Manufaktur</div>
+      <div class="trend-bar"></div>
+    </div>
+    <div class="trend-item">
+      <div class="trend-emoji">🚗</div>
+      <div class="trend-name">Future of Mobility</div>
+      <div class="trend-label">Transformasi Transportasi</div>
+      <div class="trend-bar"></div>
+    </div>
+    <div class="trend-item">
+      <div class="trend-emoji">🧬</div>
+      <div class="trend-name">Bioengineering</div>
+      <div class="trend-label">Inovasi Bioteknologi</div>
+      <div class="trend-bar"></div>
+    </div>
+    <div class="trend-item">
+      <div class="trend-emoji">🛸</div>
+      <div class="trend-name">Space Technology</div>
+      <div class="trend-label">Frontier Innovation</div>
+      <div class="trend-bar"></div>
+    </div>
+    <div class="trend-item">
+      <div class="trend-emoji">⚡</div>
+      <div class="trend-name">Energy & Sustainability</div>
+      <div class="trend-label">Investasi Terbesar</div>
+      <div class="trend-bar"></div>
+    </div>
+  </div>
+
+  <!-- AI -->
+  <div class="divider"></div>
+  <div class="highlight-box reveal">
+    <div class="highlight-title">Artificial Intelligence & Agentic AI</div>
+    <div class="highlight-text">
+      AI adalah aplikasi sistem komputer yang mampu mengerjakan sebagaimana layaknya kecerdasan manusia: mempelajari, menalarkan, mengambil keputusan, dan mempersepsikan — terutama dengan teknik <em>machine learning</em> berbasis data berskala besar.<br><br>
+      <strong style="color:var(--accent)">Agentic AI</strong> — perkembangan terbaru yang menunjukkan prospek luar biasa — mampu menangani sistem yang lebih kompleks dan bekerja sama dengan beberapa sistem AI lain dengan intervensi manusia yang jauh lebih sedikit (lebih otonom). Contoh nyata: dalam perbaikan mesin pabrik, AI mendiagnosis masalah, Agentic AI merencanakan perbaikan dan memesan suku cadang, sementara lengan robot melakukan perbaikan fisik secara otonom.
+    </div>
+  </div>
+
+  <!-- Robotik -->
+  <div class="reveal" style="margin-top:2rem">
+    <h3 style="font-family:'Syne',sans-serif;font-weight:700;color:var(--white);margin-bottom:1rem;font-size:1.3rem">🦾 Perkembangan Robotik</h3>
+    <div class="cards">
+      <div class="card">
+        <div class="card-icon">📜</div>
+        <div class="card-title">Sejarah</div>
+        <div class="card-text">Dimulai sejak Revolusi Industri ke-3, diperkuat oleh perkembangan AI. Meski begitu, perkembangan robotik secara umum masih lebih lambat dibanding bidang teknologi lain.</div>
+      </div>
+      <div class="card">
+        <div class="card-icon">🌾</div>
+        <div class="card-title">Pasar Utama</div>
+        <div class="card-text">Pertanian, kesehatan, manufaktur, dan logistik adalah sektor-sektor yang menunjukkan perkembangan pemanfaatan robotik paling signifikan.</div>
+      </div>
+      <div class="card">
+        <div class="card-icon">🔒</div>
+        <div class="card-title">Tantangan Keamanan Siber</div>
+        <div class="card-text">Diperlukan keamanan siber yang kuat untuk menjaga keselamatan aplikasi robotik dan melindungi aset fasilitas dari ancaman siber.</div>
+      </div>
+      <div class="card">
+        <div class="card-icon">👷</div>
+        <div class="card-title">Tantangan Sosial</div>
+        <div class="card-text">Kekhawatiran pergeseran pekerjaan dari tenaga kerja manusia, sehingga perlu penyiapan skill dan keahlian baru bagi tenaga kerja yang terdampak.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Energi & PLTN -->
+  <div class="divider"></div>
+  <h3 class="reveal" style="font-family:'Syne',sans-serif;font-weight:700;color:var(--white);margin-bottom:1rem;font-size:1.3rem">⚡ Energi & Keberlanjutan: Fokus PLTN</h3>
+
+  <div class="energy-grid reveal">
+    <div class="energy-card">
+      <div class="energy-card-title">⚛️ Status PLTN Dunia (2025)</div>
+      <div class="energy-stat">
+        <span class="energy-stat-label">Reaktor beroperasi</span>
+        <span class="energy-stat-value">416</span>
+      </div>
+      <div class="energy-stat">
+        <span class="energy-stat-label">Total kapasitas terpasang</span>
+        <span class="energy-stat-value">376.261 MWe</span>
+      </div>
+      <div class="energy-stat">
+        <span class="energy-stat-label">Reaktor dalam konstruksi</span>
+        <span class="energy-stat-value">63</span>
+      </div>
+      <div class="energy-stat">
+        <span class="energy-stat-label">Kapasitas konstruksi baru</span>
+        <span class="energy-stat-value">66.190 MWe</span>
+      </div>
+      <div class="energy-stat">
+        <span class="energy-stat-label">Total tahun operasi reaktor</span>
+        <span class="energy-stat-value">20.469 reactor-years</span>
+      </div>
+      <div class="energy-stat">
+        <span class="energy-stat-label">Negara "embarking" baru</span>
+        <span class="energy-stat-value">37 negara</span>
+      </div>
+    </div>
+    <div class="energy-card">
+      <div class="energy-card-title">🌍 Proyeksi & Konteks Global</div>
+      <div style="font-size:.9rem;color:var(--text2);line-height:1.7">
+        <p style="margin-bottom:.8rem">Di <strong style="color:var(--white)">COP29 (2024)</strong>, lebih dari 30 negara menyatakan kesiapan meningkatkan penggunaan PLTN hingga 3 kali lipat.</p>
+        <p style="margin-bottom:.8rem">Indonesia termasuk dalam daftar <strong style="color:var(--accent)">23 negara</strong> yang sedang dalam fase pengambilan keputusan (decision-making phase).</p>
+        <p style="margin-bottom:.8rem">Dua faktor pendorong utama: komitmen global <strong style="color:var(--accent3)">Net Zero Emissions 2050</strong>, dan meningkatnya kebutuhan energi untuk data center akibat ledakan penggunaan AI.</p>
+        <p>Teknologi fusi nuklir telah menarik investasi lebih dari <strong style="color:var(--warn)">US$ 8 miliar</strong> hingga akhir 2024.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Generasi PLTN -->
+  <div class="reveal" style="margin-top:2rem">
+    <h3 style="font-family:'Syne',sans-serif;font-weight:700;color:var(--white);margin-bottom:1rem;font-size:1.3rem">🏭 Generasi Teknologi Reaktor Nuklir</h3>
+    <div class="gen-list">
+      <div class="gen-item">
+        <span class="gen-badge">GEN I</span>
+        <div class="gen-info">
+          <div class="gen-title">Early Prototypes (1950an)</div>
+          <div class="gen-text">Reaktor prototipe awal seperti Calder Hall (GCR), Douglas Point (PHWR/CANDU). Dirancang untuk membuktikan konsep dasar pembangkit listrik nuklir.</div>
+        </div>
+      </div>
+      <div class="gen-item">
+        <span class="gen-badge">GEN II</span>
+        <div class="gen-info">
+          <div class="gen-title">Large-Scale Power Stations (1960an–1990an)</div>
+          <div class="gen-text">Pembangkit berskala besar seperti Westinghouse PWR, GE BWR, CANDU. Mendominasi armada PLTN global saat ini.</div>
+        </div>
+      </div>
+      <div class="gen-item">
+        <span class="gen-badge">GEN III/III+</span>
+        <div class="gen-info">
+          <div class="gen-title">Evolutionary Designs — termasuk SMR (2000an–Sekarang)</div>
+          <div class="gen-text">Desain yang lebih aman dan efisien seperti AP1000 (Westinghouse), EPR (AREVA), serta Small Modular Reactors (SMR) seperti NuScale PWR. SMR menawarkan biaya investasi lebih rendah dengan desain integral (pressurizer, steam generator, dan pompa terintegrasi dalam satu vessel).</div>
+        </div>
+      </div>
+      <div class="gen-item">
+        <span class="gen-badge">GEN IV</span>
+        <div class="gen-info">
+          <div class="gen-title">Revolutionary Designs (2030 ke depan)</div>
+          <div class="gen-text">Desain revolusioner seperti GCR (gas-cooled fast), MSR (molten salt), SFR (sodium-cooled fast), dan VHTR (very high temperature). Membuka aplikasi non-listrik: desalinasi air laut, produksi hidrogen, dan Enhanced Oil Recovery (EOR).</div>
+        </div>
+      </div>
+      <div class="gen-item">
+        <span class="gen-badge">FUSI</span>
+        <div class="gen-info">
+          <div class="gen-title">Teknologi Fusi Nuklir (Masa Depan)</div>
+          <div class="gen-text">Tahap perkembangan paling frontier. Industri fusi energi telah menarik lebih dari US$ 8 miliar investasi hingga akhir 2024. Berpotensi menjadi sumber energi bersih yang hampir tak terbatas.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Kebijakan STI -->
+  <div class="divider"></div>
+  <h3 class="reveal" style="font-family:'Syne',sans-serif;font-weight:700;color:var(--white);margin-bottom:1rem;font-size:1.3rem">🏛️ Kebijakan Sains, Teknologi & Inovasi (STI)</h3>
+  <div class="highlight-box reveal">
+    <div class="highlight-title">Pentingnya Kebijakan STI bagi Sebuah Negara</div>
+    <div class="highlight-text">Sejarah menunjukkan bahwa sains, teknologi, dan inovasi adalah <strong style="color:var(--accent)">faktor penentu</strong> perkembangan industri dan pertumbuhan ekonomi. Perkembangan negara-negara Asia Timur abad ke-20 menunjukkan bahwa inovasi (perbaikan teknologi) kini lebih dominan dibandingkan sekadar penemuan teknologi baru seperti era Inggris, Jerman, dan AS abad ke-19.
+    <br><br>
+    Tantangan kini berbeda dari era sebelumnya: transformasi digital dan perubahan iklim membutuhkan respons kebijakan yang lebih cerdas dan terintegrasi.
+    </div>
+  </div>
+
+  <div class="sti-stages reveal" style="margin-top:1.5rem">
+    <div class="sti-stage">
+      <div class="sti-stage-num">1</div>
+      <div class="sti-stage-title">Introduksi Teknologi</div>
+      <div class="sti-stage-text">Adopsi teknologi dari luar negeri untuk mengisi kekosongan kapabilitas industri dalam negeri.</div>
+    </div>
+    <div class="sti-stage">
+      <div class="sti-stage-num">2</div>
+      <div class="sti-stage-title">Internalisasi Teknologi</div>
+      <div class="sti-stage-text">Penyerapan, adaptasi, dan penguasaan teknologi yang diperoleh hingga menjadi kapabilitas mandiri.</div>
+    </div>
+    <div class="sti-stage">
+      <div class="sti-stage-num">3</div>
+      <div class="sti-stage-title">Penciptaan Teknologi</div>
+      <div class="sti-stage-text">Inovasi orisinil dan pengembangan teknologi baru yang dapat bersaing di pasar global.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-text">
+    <strong class="footer-accent">Konsep Teknologi</strong> · Semester 4 · Poltek Nuklir<br>
+    Reky D. N. Purnomo · Pertemuan IX, X, XI
+  </div>
+</footer>
+
+<script>
+// Scroll reveal
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+reveals.forEach(el => observer.observe(el));
+
+// Smooth active nav
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => {
+    const st = s.offsetTop - 120;
+    if (window.scrollY >= st) current = s.getAttribute('id');
+  });
+  navLinks.forEach(link => {
+    link.style.color = link.getAttribute('href') === '#'+current ? 'var(--accent)' : '';
+  });
+});
+</script>
+</body>
+</html>
